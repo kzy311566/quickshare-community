@@ -41,7 +41,7 @@ class _DanmakuLayerState extends State<DanmakuLayer> with SingleTickerProviderSt
   static const int _maxSeen = 240;
 
   final Stopwatch _clock = Stopwatch()..start();
-  late final Ticker _ticker = createTicker(_onTick);
+  late final Ticker _ticker;
   final List<_DmItem> _items = <_DmItem>[];
   final Set<String> _seen = <String>{};
   double _now = 0;
@@ -50,6 +50,7 @@ class _DanmakuLayerState extends State<DanmakuLayer> with SingleTickerProviderSt
   @override
   void initState() {
     super.initState();
+    _ticker = createTicker(_onTick);
     _ingest();
   }
 
