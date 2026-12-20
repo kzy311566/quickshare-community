@@ -1,0 +1,39 @@
+[Unit]
+Description=Quick Share 快享 屏幕共享服务端
+Documentation=file:///opt/quickshare/server/deploy/README.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=quickshare
+Group=quickshare
+WorkingDirectory=/opt/quickshare
+ExecStart=/opt/quickshare/quickshare-server --config /etc/quickshare/quickshare.config.json
+# 媒体层需要较多 UDP 端口 / 文件句柄
+LimitNOFILE=65536
+# 优雅退出：SIGTERM 后会关闭房间、通知客户端、停止媒体层
+KillSignal=SIGTERM
+TimeoutStopSec=15
+Restart=on-failure
+RestartSec=3
+
+# 安全加固（TURN/UDP 端口不需要额外权限）
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/quickshare
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+
+Environment=QS_LOG_LEVEL=info
+# 如需覆盖配置，可在此追加（优先级高于配置文件）：
+# Environment=QS_API_PORT=8080
+# Environment=QS_DATA_DIR=/var/lib/quickshare
+
+[Install]
+WantedBy=multi-user.target

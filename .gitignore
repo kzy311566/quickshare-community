@@ -1,0 +1,49 @@
+# ---- 依赖与构建产物 ----
+node_modules/
+.pnpm-store/
+dist/
+build/
+out/
+coverage/
+.vite/
+.artifacts/
+*.tsbuildinfo
+
+# ---- Go ----
+*.exe
+*.test
+*.out
+server/bin/
+!server/cmd/**/*.go
+vendor/
+
+# ---- Android / Gradle ----
+.gradle/
+local.properties
+*.apk
+*.aab
+*.jks
+*.keystore
+!apps/android/**/debug.keystore
+
+# ---- Electron / Windows ----
+release/
+*.7z
+*.nsis
+
+# ---- 编辑器 / 系统 ----
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.log
+.env
+.env.*
+config/
+*.local.json
+*.pem
+*.key
+*.db
+*.db.lock
+!.env.example

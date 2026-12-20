@@ -1,0 +1,29 @@
+name: quickshare_app
+description: 快享 Quick Share —— 互联网屏幕共享（Android 手机 / Android TV / Windows）
+publish_to: "none"
+version: 1.0.0+10000
+
+environment:
+  sdk: ">=3.6.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # WebRTC（屏幕采集/麦克风/simulcast/订阅）
+  flutter_webrtc: ^1.7.0
+  # WebSocket 信令
+  web_socket_channel: ^3.0.3
+  http: ^1.6.0
+  shared_preferences: ^2.5.6
+  provider: ^6.1.5
+  uuid: ^4.6.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - platform/windows/assets/injector.ps1

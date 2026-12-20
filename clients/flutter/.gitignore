@@ -1,0 +1,21 @@
+# Flutter / Dart
+.dart_tool/
+.packages
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+pubspec.lock
+
+# 平台脚手架（CI 由 flutter create 生成，再用 platform/ 覆盖）
+/android/
+/ios/
+/linux/
+/macos/
+/web/
+/windows/
+!platform/
+
+# 编辑器
+.idea/
+*.iml
+.vscode/

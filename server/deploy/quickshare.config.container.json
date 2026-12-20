@@ -1,0 +1,33 @@
+{
+  "$schema": "../../config/quickshare.config.schema.json",
+  "server": {
+    "host": "",
+    "publicIp": "",
+    "internalHost": "",
+    "apiPort": 8080,
+    "mediaUdpPort": 40000,
+    "turnPort": 3478,
+    "tls": {
+      "enabled": false,
+      "port": 8443,
+      "certFile": "",
+      "keyFile": ""
+    },
+    "bind": "0.0.0.0",
+    "dataDir": "/var/lib/quickshare",
+    "tokenSecret": "",
+    "turnSecret": ""
+  },
+  "room": {
+    "maxMembers": 50,
+    "codeTtlHours": 24,
+    "chatHistory": 100
+  },
+  "quality": {
+    "layers": [
+      { "id": "q", "name": "原画", "maxHeight": 2160, "maxFps": 120, "bitrateKbps": 30000 },
+      { "id": "hd", "name": "高清", "maxHeight": 1080, "maxFps": 60, "bitrateKbps": 8000 },
+      { "id": "sd", "name": "流畅", "maxHeight": 720, "maxFps": 30, "bitrateKbps": 2500 }
+    ]
+  }
+}

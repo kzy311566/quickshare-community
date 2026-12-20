@@ -1,0 +1,41 @@
+name: Build
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  server:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: server/go.mod
+          cache-dependency-path: server/go.sum
+      - run: go test ./...
+        working-directory: server
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.44.9'
+          channel: stable
+          cache: true
+      - run: bash scripts/flutter-prepare.sh
+        shell: bash
+      - run: flutter pub get
+        working-directory: clients/flutter
+      - run: flutter build windows --release
+        working-directory: clients/flutter
+      - uses: actions/upload-artifact@v4
+        with:
+          name: QuickShare-Windows
+          retention-days: 3
+          path: clients/flutter/build/windows/x64/runner/Release/*
+          if-no-files-found: error
+      - run: flutter test --no-pub
+        working-directory: clients/flutter

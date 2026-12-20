@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">快享 Quick Share</string>
+    <string name="session_channel">房间会话保活</string>
+    <string name="session_channel_desc">房间进行中时的常驻通知（退到后台不断线）</string>
+</resources>

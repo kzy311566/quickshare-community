@@ -1,0 +1,46 @@
+# 快享 Quick Share 服务端 · Docker Compose
+#
+# 用法（在本目录）：
+#   docker compose up -d --build
+#   docker compose logs -f
+#
+# 为什么默认用 host 网络：
+#   WebRTC 媒体走单个 UDP 端口（默认 40000/udp），TURN 走 3478 udp+tcp。
+#   bridge 网络 + 端口映射在部分发行版上 UDP 行为不一致，host 网络最稳。
+#   若必须用 bridge，请注释 network_mode 并启用下面的 ports 段。
+
+services:
+  quickshare-server:
+    build:
+      context: ../..
+      dockerfile: server/deploy/Dockerfile
+    image: quickshare-server:latest
+    container_name: quickshare-server
+    restart: unless-stopped
+    network_mode: host
+    # ports:
+    #   - "8080:8080/tcp"    # HTTP API / WS
+    #   - "8443:8443/tcp"    # 可选 HTTPS
+    #   - "3478:3478/udp"    # TURN / STUN
+    #   - "3478:3478/tcp"    # TURN over TCP
+    #   - "40000:40000/udp"  # WebRTC 媒体单端口
+    volumes:
+      - quickshare-data:/var/lib/quickshare
+      - ./quickshare.config.container.json:/etc/quickshare/quickshare.config.json:ro
+    environment:
+      - QS_LOG_LEVEL=info
+      # - QS_HOST=example.com          # 客户端连接用的外部域名（写进 /api/ice）
+      # - QS_PUBLIC_IP=203.0.113.10    # 1:1 NAT 公网 IP（ICE NAT1To1IPs）
+      # - QS_TURN_SECRET=change-me     # 非空才启用内嵌 TURN
+      # - QS_TLS_ENABLED=0
+    ulimits:
+      nofile: 65536
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/api/health"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+
+volumes:
+  quickshare-data:
